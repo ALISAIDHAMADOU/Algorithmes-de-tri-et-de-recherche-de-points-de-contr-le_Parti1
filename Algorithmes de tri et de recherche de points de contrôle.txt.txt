@@ -1,0 +1,55 @@
+Insertion Sort Algorithm (Pseudo-code)
+
+Objective:
+Sort an array arr using insertion sort:
+
+At each step, consider the subarray from index 0 to i-1 as already sorted.
+
+Take arr[i] and insert it into the correct position within this sorted subarray.
+
+Pseudo-code
+Start
+
+    // Let arr be an array of n elements
+    for i from 1 to n-1 do
+        key ← arr[i]            // Element to insert
+        j ← i - 1               // Index of last element in the sorted subarray
+
+        // Move elements greater than key one position to the right
+        while j ≥ 0 and arr[j] > key do
+            arr[j + 1] ← arr[j]
+            j ← j - 1
+        end while
+
+        // Place key in its correct position
+        arr[j + 1] ← key
+    end for
+
+    // Sorted array
+    display arr
+
+End
+
+Detailed Explanation
+
+Initialization:
+
+Start at i = 1 because the single-element subarray arr[0] is already sorted.
+
+Select element:
+
+key is the element to insert into the sorted subarray.
+
+Move elements:
+
+Traverse the sorted subarray from right to left (j = i-1).
+
+If an element is larger than key, shift it one position to the right.
+
+Insert element:
+
+Once the correct position is found (or j < 0), place key at arr[j+1].
+
+Repeat:
+
+Repeat for each element in the array until the entire array is sorted.
